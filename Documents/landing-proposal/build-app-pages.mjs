@@ -74,7 +74,7 @@ ${g.items.map(x => `            <li>${x}</li>`).join('\n')}
   const privacy = app.private.items.map(([h, p]) => `          <article><h3>${h}</h3><p>${p}</p></article>`).join('\n');
   const withCards = app.with.items.map(([slug, text]) => `        <a href="${href(slug)}">${dot(bySlug[slug].color)}<strong>${bySlug[slug].name}</strong><span>${text}</span></a>`).join('\n');
   const needs = app.needs.items.map(([dt, dd, tag]) => `        <div><dt>${dt}${tag ? ` <span class="addon-tag">${tag}</span>` : ''}</dt><dd>${dd}</dd></div>`).join('\n');
-  const faq = app.faq.items.map(([q, a], n) => `        <details${n === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n');
+  const faq = app.faq.items.map(([q, a], n) => `        <details${n === 0 ? ' open' : ''}><summary><span>${q}</span></summary><p>${a}</p></details>`).join('\n');
   const more = app.faq.guides.map(([label, file]) => `<a href="${file.startsWith('http') ? file : DOCS + file}">${label}</a>`);
   const moreText = more.length === 1 ? more[0] : `${more.slice(0, -1).join(', ')} and ${more[more.length - 1]}`;
 

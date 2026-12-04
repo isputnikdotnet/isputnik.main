@@ -82,3 +82,11 @@ if (themeTabs.length) {
     });
   });
 }
+
+// Phone menu: close after a choice, or on a tap elsewhere.
+const siteMenu = document.querySelector('.site-menu');
+if (siteMenu) {
+  siteMenu.addEventListener('click', (e) => { if (e.target.closest('a')) siteMenu.open = false; });
+  document.addEventListener('click', (e) => { if (siteMenu.open && !siteMenu.contains(e.target)) siteMenu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && siteMenu.open) { siteMenu.open = false; siteMenu.querySelector('summary').focus(); } });
+}
